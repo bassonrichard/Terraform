@@ -236,6 +236,16 @@ resource "azurerm_container_app" "az_container_app" {
         percentage      = try(ingress.value.traffic_weight.percentage, null)
         latest_revision = try(ingress.value.traffic_weight.latest_revision, null)
       }
+
+      dynamic "ip_security_restriction" {
+        for_each = try(ingress.value.ip_security_restrictions, [])
+        content {
+          name             = ip_security_restriction.value.name
+          ip_address_range = ip_security_restriction.value.ip_address_range
+          action           = ip_security_restriction.value.action
+          description      = ip_security_restriction.value.description
+        }
+      }
     }
   }
 

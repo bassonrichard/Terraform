@@ -144,6 +144,12 @@ variable "container_apps" {
         percentage      = optional(number, 100)
         latest_revision = optional(bool, true)
       }))
+      ip_security_restrictions = optional(list(object({
+        name             = string
+        ip_address_range = string
+        action           = string
+        description      = optional(string)
+      })), [])
     }))
     secrets = optional(list(object({
       name                = optional(string)
