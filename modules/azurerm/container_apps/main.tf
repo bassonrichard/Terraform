@@ -238,7 +238,7 @@ resource "azurerm_container_app" "az_container_app" {
       }
 
       dynamic "ip_security_restriction" {
-        for_each = coalesce(ingress.value.ip_security_restrictions, [])
+        for_each = try(ingress.value.ip_security_restrictions, [])
         content {
           name             = ip_security_restriction.value.name
           ip_address_range = ip_security_restriction.value.ip_address_range
