@@ -29,6 +29,16 @@ resource "azurerm_mssql_server" "az_mssql_server" {
       azuread_authentication_only = azuread_administrator.value.azuread_authentication_only
     }
   }
+
+  lifecycle {
+    # Azure never returns the password, so a server that was imported (for example after
+    # `az resource move`) has none in state, and Terraform would try to set it again. With
+    # azuread_authentication_only = true the provider rejects any password change, which fails
+    # the plan. The password is still set when the server is created.
+    # Known limit: changing random_password no longer rotates the password on an existing server;
+    # to rotate it, set it with `az sql server update --admin-password`.
+    ignore_changes = [administrator_login_password]
+  }
 }
 
 resource "azurerm_mssql_database" "az_mssql_database" {
