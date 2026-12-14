@@ -37,6 +37,17 @@ variable "custom_domain_use_subdomain" {
   default     = true
 }
 
+variable "account_replication_type" {
+  type        = string
+  description = "(Optional) How the account's data is replicated: LRS, GRS, RAGRS, ZRS, GZRS or RAGZRS. GRS and its variants copy to the region's Azure pair."
+  default     = "LRS"
+
+  validation {
+    condition     = contains(["LRS", "GRS", "RAGRS", "ZRS", "GZRS", "RAGZRS"], var.account_replication_type)
+    error_message = "account_replication_type must be one of LRS, GRS, RAGRS, ZRS, GZRS or RAGZRS."
+  }
+}
+
 variable "blob_delete_retention_days" {
   type        = number
   description = "(Optional) Days a deleted blob stays recoverable (soft delete). Leave null to keep soft delete off."

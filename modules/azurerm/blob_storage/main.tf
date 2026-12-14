@@ -10,7 +10,7 @@ resource "azurerm_storage_account" "storage_account" {
   access_tier              = "Hot"
   account_kind             = "StorageV2"
   account_tier             = "Standard"
-  account_replication_type = "LRS"
+  account_replication_type = var.account_replication_type
 
   # azurerm 5.x defaults this to false; public containers need it on.
   allow_nested_items_to_be_public = anytrue([for c in var.storage_containers : c.container_access_type != "private"])
